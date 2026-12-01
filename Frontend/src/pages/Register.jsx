@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import BackButton from "../components/BackButton";
 import { useToast } from "../context/toastContext";
 
 const initialForm = {
@@ -279,6 +280,7 @@ const Register = () => {
         </div>
 
         <div className="register-form-wrap">
+          <BackButton fallbackTo="/" />
           <div className="register-form-heading">
             <p className="register-eyebrow">
               {stage === "verify" ? "One quick security step" : "Join the nest"}

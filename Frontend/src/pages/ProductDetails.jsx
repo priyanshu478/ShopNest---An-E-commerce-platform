@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useParams } from "react-router-dom";
+import BackButton from "../components/BackButton";
 import { AuthContext } from "../context/AuthContext";
 import { useToast } from "../context/toastContext";
 import { addToCart } from "../redux/cartSlice";
@@ -346,6 +347,9 @@ const ProductDetails = () => {
   if (loading) {
     return (
       <main className="product-details-page">
+        <div className="product-details-container">
+          <BackButton fallbackTo="/shop" label="Back to shop" />
+        </div>
         <p className="product-details-state" role="status">
           Loading product…
         </p>
@@ -357,9 +361,9 @@ const ProductDetails = () => {
     return (
       <main className="product-details-page">
         <section className="product-details-state product-details-error">
+          <BackButton fallbackTo="/shop" label="Back to shop" />
           <h1>Product unavailable</h1>
           <p>{loadError || "We couldn’t find that product."}</p>
-          <Link to="/">Back to ShopNest</Link>
         </section>
       </main>
     );
@@ -368,6 +372,7 @@ const ProductDetails = () => {
   return (
     <main className="product-details-page">
       <div className="product-details-container">
+        <BackButton fallbackTo="/shop" label="Back to shop" />
         <nav className="product-details-breadcrumb" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
           <span aria-hidden="true">/</span>

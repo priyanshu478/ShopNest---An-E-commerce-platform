@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import BackButton from "../components/BackButton";
 import { clearCart, removeFromCart } from "../redux/cartSlice";
 import { useToast } from "../context/toastContext";
 import { formatCurrency } from "../utils/formatCurrency";
@@ -30,6 +31,7 @@ const Cart = () => {
       <div className="cart-container">
         <div className="cart-heading">
           <div>
+            <BackButton fallbackTo="/shop" label="Back to shopping" />
             <p className="cart-eyebrow">Your ShopNest picks</p>
             <h1>Your cart</h1>
           </div>

@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import BackButton from "../components/BackButton";
 import { AuthContext } from "../context/AuthContext";
 import { useToast } from "../context/toastContext";
 
@@ -163,6 +164,7 @@ const Login = () => {
         </div>
 
         <div className="register-form-wrap">
+          <BackButton fallbackTo="/" />
           <div className="register-form-heading">
             <p className="register-eyebrow">Welcome back</p>
             <h2>Sign in to your account</h2>

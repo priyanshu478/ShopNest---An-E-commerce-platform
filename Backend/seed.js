@@ -54,7 +54,8 @@ const seedDatabase = async () => {
         description: "Over-ear Bluetooth headphones with cushioned ear cups.",
         price: 79.99,
         category: "Electronics",
-        imageUrl: "https://placehold.co/600x400?text=Wireless+Headphones",
+        imageUrl:
+          "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
         stock: 25,
         rating: 0,
         numReviews: 0,
@@ -64,7 +65,8 @@ const seedDatabase = async () => {
         description: "Lightweight backpack with a padded laptop compartment.",
         price: 49.99,
         category: "Accessories",
-        imageUrl: "https://placehold.co/600x400?text=Everyday+Backpack",
+        imageUrl:
+          "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
         stock: 40,
         rating: 0,
         numReviews: 0,
@@ -74,7 +76,8 @@ const seedDatabase = async () => {
         description: "Reusable insulated bottle for hot and cold drinks.",
         price: 19.99,
         category: "Home",
-        imageUrl: "https://placehold.co/600x400?text=Steel+Bottle",
+        imageUrl:
+          "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
         stock: 60,
         rating: 0,
         numReviews: 0,
@@ -167,6 +170,270 @@ const seedDatabase = async () => {
         rating: 0,
         numReviews: 0,
       },
+      {
+        name: "Basmati Rice (5 kg)",
+        description: "Long-grain basmati rice, ideal for biryani and everyday meals.",
+        price: 549,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
+        stock: 30,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Whole Wheat Flour (5 kg)",
+        description: "Stone-ground whole wheat flour for soft rotis and homemade breads.",
+        price: 269,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80",
+        stock: 35,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Toor Dal (1 kg)",
+        description: "Everyday split pigeon peas, cleaned and ready to cook.",
+        price: 169,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1786301326154-3e040dc8db60?auto=format&fit=crop&w=800&q=80",
+        stock: 40,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Sunflower Oil (1 L)",
+        description: "Light cooking oil for frying, sauteing, and everyday recipes.",
+        price: 149,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80",
+        stock: 28,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Fresh Milk (1 L)",
+        description: "Chilled full-cream milk for tea, coffee, and breakfast.",
+        price: 68,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80",
+        stock: 24,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Farm Eggs (12 pack)",
+        description: "A dozen fresh eggs, packed carefully for your weekly shop.",
+        price: 99,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=800&q=80",
+        stock: 20,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Whole Wheat Bread (400 g)",
+        description: "Soft sliced whole wheat bread for toast and sandwiches.",
+        price: 45,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+        stock: 18,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Apples (1 kg)",
+        description: "Crisp, sweet apples selected for snacking and lunchboxes.",
+        price: 179,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=800&q=80",
+        stock: 22,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Bananas (1 kg)",
+        description: "Naturally sweet bananas, perfect for breakfast or a quick snack.",
+        price: 59,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=80",
+        stock: 25,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Tomatoes (1 kg)",
+        description: "Ripe tomatoes for salads, curries, and homemade sauces.",
+        price: 39,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1582284540020-8acbe03f4924?auto=format&fit=crop&w=800&q=80",
+        stock: 20,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Baby Spinach (200 g)",
+        description: "Tender leafy spinach, washed and ready for your favorite dishes.",
+        price: 35,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80",
+        stock: 16,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Plain Yogurt (400 g)",
+        description: "Smooth plain yogurt to enjoy with meals or fresh fruit.",
+        price: 45,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80",
+        stock: 18,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Masala Chai Tea (250 g)",
+        description: "A fragrant black tea blend with warming Indian spices.",
+        price: 135,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80",
+        stock: 26,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Orange Juice (1 L)",
+        description: "Refreshing orange juice for breakfast and anytime sipping.",
+        price: 119,
+        category: "Groceries",
+        imageUrl:
+          "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80",
+        stock: 15,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Portable Bluetooth Speaker",
+        description: "Compact wireless speaker with clear sound for home or travel.",
+        price: 2499,
+        category: "Electronics",
+        imageUrl:
+          "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
+        stock: 20,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Smart Fitness Watch",
+        description: "Track daily activity, workouts, and notifications on the go.",
+        price: 3499,
+        category: "Electronics",
+        imageUrl:
+          "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+        stock: 16,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Cotton Bedsheet Set",
+        description: "Soft double-bed bedsheet set with matching pillow covers.",
+        price: 1499,
+        category: "Home",
+        imageUrl:
+          "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80",
+        stock: 14,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Non-Stick Cookware Set",
+        description: "Everyday cookware set with easy-clean non-stick surfaces.",
+        price: 2799,
+        category: "Kitchen",
+        imageUrl:
+          "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80",
+        stock: 12,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Non-Slip Yoga Mat",
+        description: "Cushioned exercise mat for yoga, stretching, and home workouts.",
+        price: 799,
+        category: "Sports & Fitness",
+        imageUrl:
+          "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=800&q=80",
+        stock: 22,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Everyday Face Cleanser",
+        description: "Gentle daily face cleanser for a fresh, comfortable feel.",
+        price: 349,
+        category: "Beauty & Personal Care",
+        imageUrl:
+          "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=80",
+        stock: 30,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Hardcover Reading Journal",
+        description: "A durable lined journal for notes, plans, and reading lists.",
+        price: 299,
+        category: "Books & Stationery",
+        imageUrl:
+          "https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?auto=format&fit=crop&w=800&q=80",
+        stock: 25,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Creative Building Blocks",
+        description: "Colorful building blocks for imaginative play and learning.",
+        price: 999,
+        category: "Toys & Games",
+        imageUrl:
+          "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=800&q=80",
+        stock: 18,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Plush Dog Chew Toy",
+        description: "Soft, lightweight toy for supervised play with your dog.",
+        price: 399,
+        category: "Pet Supplies",
+        imageUrl:
+          "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80",
+        stock: 20,
+        rating: 0,
+        numReviews: 0,
+      },
+      {
+        name: "Insulated Travel Mug",
+        description: "Reusable travel mug to keep your drinks warm while commuting.",
+        price: 599,
+        category: "Accessories",
+        imageUrl:
+          "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
+        stock: 24,
+        rating: 0,
+        numReviews: 0,
+      },
     ];
     const productsByName = {};
 
@@ -176,6 +443,14 @@ const seedDatabase = async () => {
         { $setOnInsert: productData },
         { upsert: true, new: true, setDefaultsOnInsert: true }
       );
+      if (
+        typeof product.imageUrl === "string" &&
+        product.imageUrl.startsWith("https://placehold.co/") &&
+        !productData.imageUrl.startsWith("https://placehold.co/")
+      ) {
+        product.imageUrl = productData.imageUrl;
+        await product.save();
+      }
       productsByName[product.name] = product;
     }
 
