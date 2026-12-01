@@ -1,0 +1,23 @@
+{
+  "name": "shopnest-full-stack",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "priyanshu"
+  ],
+  "license": "ISC",
+  "author": "pRiyanshu",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "install": "cd Backend && npm install && cd ../Frontend/ShopNest && npm install",
+    "dev:server": "cd Backend && npm run dev",
+    "dev:client": "cd Frontend/ShopNest && npm run dev",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "cd Frontend/ShopNest && npm run build"
+  },
+  "dependencies": {
+    "concurrently": "^10.0.7",
+    "toast": "^0.5.4"
+  }
+}

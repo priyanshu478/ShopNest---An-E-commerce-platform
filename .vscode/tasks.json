@@ -1,0 +1,91 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install and build frontend",
+			"type": "shell",
+			"command": "npm install; Set-Location 'Frontend/ShopNest'; npm install; npm run build",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Lint frontend",
+			"type": "shell",
+			"command": "Set-Location 'Frontend/ShopNest'; npm run lint",
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint-stylish"
+			]
+		},
+		{
+			"label": "Inspect frontend packages",
+			"type": "shell",
+			"command": "Set-Location 'Frontend/ShopNest'; npm ls react react-dom react-router react-router-dom",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Fix and start frontend",
+			"type": "shell",
+			"command": "Set-Location 'Frontend/ShopNest'; Remove-Item -Recurse -Force node_modules/.vite -ErrorAction SilentlyContinue; npm install; npm run dev -- --host 127.0.0.1",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify frontend server",
+			"type": "shell",
+			"command": "curl.exe -I http://127.0.0.1:5173/",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify frontend packages",
+			"type": "shell",
+			"command": "Set-Location 'Frontend/ShopNest'; npm ls react react-dom react-router react-router-dom",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Restart frontend on localhost",
+			"type": "shell",
+			"command": "$listener = Get-NetTCPConnection -LocalPort 5173 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1; if ($listener) { Stop-Process -Id $listener.OwnedProcess -Force }; Set-Location 'Frontend/ShopNest'; Remove-Item -Recurse -Force node_modules/.vite -ErrorAction SilentlyContinue; npm run dev -- --host localhost --strictPort",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify alignment build",
+			"type": "shell",
+			"command": "Set-Location 'Frontend/ShopNest'; npm run build",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build aligned frontend",
+			"type": "shell",
+			"command": "Set-Location 'Frontend/ShopNest'; npm run build",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build final alignment",
+			"type": "shell",
+			"command": "Set-Location 'Frontend/ShopNest'; npm run build",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify corrected home alignment",
+			"type": "shell",
+			"command": "Set-Location 'Frontend/ShopNest'; npm run build",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify product card CSS",
+			"type": "shell",
+			"command": "Set-Location 'Frontend/ShopNest'; npm run build",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
