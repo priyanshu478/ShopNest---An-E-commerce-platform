@@ -228,6 +228,104 @@
   background: #fee2e2;
 }
 
+.profile-shipping {
+  padding: 1rem 1.35rem 1.15rem;
+  border-bottom: 1px solid #f1e7de;
+}
+
+.profile-shipping-heading h4 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.profile-shipping-heading p,
+.profile-shipping-unknown {
+  margin: 0.25rem 0 0;
+  color: #78716c;
+  font-size: 0.78rem;
+}
+
+.profile-shipping-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-shipping-step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  color: #a8a29e;
+  text-align: center;
+}
+
+.profile-shipping-step:not(:last-child)::after {
+  position: absolute;
+  z-index: 0;
+  top: 0.72rem;
+  right: calc(-50% + 0.8rem);
+  left: calc(50% + 0.8rem);
+  height: 2px;
+  background: #e7e5e4;
+  content: "";
+}
+
+.profile-shipping-step.is-complete::after {
+  background: #16a34a;
+}
+
+.profile-shipping-marker {
+  position: relative;
+  z-index: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d6d3d1;
+  border-radius: 50%;
+  color: #78716c;
+  background: #fff;
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.profile-shipping-step.is-complete {
+  color: #166534;
+}
+
+.profile-shipping-step.is-complete .profile-shipping-marker {
+  border-color: #16a34a;
+  color: #fff;
+  background: #16a34a;
+}
+
+.profile-shipping-step.is-current {
+  color: #9a3412;
+  font-weight: 750;
+}
+
+.profile-shipping-step.is-current .profile-shipping-marker {
+  border-color: #c2410c;
+  color: #fff;
+  background: #c2410c;
+}
+
+.profile-shipping-label {
+  font-size: 0.78rem;
+}
+
+.profile-shipping-cancelled {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.6rem;
+  color: #991b1b;
+  background: #fef2f2;
+  font-size: 0.82rem;
+}
+
 .profile-order-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(190px, 0.62fr);
@@ -452,6 +550,10 @@
 
   .profile-order-header,
   .profile-order-body {
+    padding-inline: 1rem;
+  }
+
+  .profile-shipping {
     padding-inline: 1rem;
   }
 

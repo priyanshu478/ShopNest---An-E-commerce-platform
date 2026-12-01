@@ -10,11 +10,11 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "install": "cd Backend && npm install && cd ../Frontend/ShopNest && npm install",
+    "install": "cd Backend && npm install && cd ../Frontend && npm install",
     "dev:server": "cd Backend && npm run dev",
-    "dev:client": "cd Frontend/ShopNest && npm run dev",
+    "dev:client": "cd Frontend && npm run dev",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
-    "build": "cd Frontend/ShopNest && npm run build"
+    "build": "cd Frontend && npm run build"
   },
   "dependencies": {
     "concurrently": "^10.0.7",

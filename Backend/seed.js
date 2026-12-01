@@ -209,9 +209,6 @@ const seedDatabase = async () => {
     );
 
     await syncProductRatings();
-    console.log("Seed data ensured: 2 users, 11 products, and 1 order.");
-    console.log("New demo accounts: admin@example.com / AdminPass123!");
-    console.log("New demo accounts: customer@example.com / CustomerPass123!");
   } finally {
     await mongoose.disconnect();
   }

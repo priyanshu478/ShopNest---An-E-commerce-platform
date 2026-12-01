@@ -18,6 +18,12 @@ const formatOrderDate = (value) => {
   }).format(timestamp);
 };
 
+const SHIPPING_STEPS = [
+  { status: "pending", label: "Order placed" },
+  { status: "shipped", label: "Shipped" },
+  { status: "delivered", label: "Delivered" },
+];
+
 const getInitials = (name) => {
   if (typeof name !== "string" || !name.trim()) {
     return "S";
@@ -191,6 +197,10 @@ const Profile = () => {
             <div className="profile-order-list">
               {orders.map((order) => {
                 const status = String(order.status || "Pending");
+                const normalizedStatus = status.toLowerCase();
+                const currentShippingStep = SHIPPING_STEPS.findIndex(
+                  (step) => step.status === normalizedStatus,
+                );
                 const statusClass = status.toLowerCase().replace(/[^a-z]+/g, "-");
                 const items = Array.isArray(order.items) ? order.items : [];
                 const address = order.address || {};
@@ -210,6 +220,64 @@ const Profile = () => {
                         {status}
                       </span>
                     </div>
+
+                    <section
+                      className="profile-shipping"
+                      aria-label="Shipping progress"
+                    >
+                      <div className="profile-shipping-heading">
+                        <div>
+                          <h4>Shipping progress</h4>
+                          <p>Status updates only — this isn’t live tracking.</p>
+                        </div>
+                      </div>
+                      {normalizedStatus === "cancelled" ? (
+                        <p className="profile-shipping-cancelled" role="status">
+                          This order was cancelled and will not progress further.
+                        </p>
+                      ) : (
+                        <>
+                          <ol className="profile-shipping-steps">
+                            {SHIPPING_STEPS.map((step, index) => {
+                              const isComplete =
+                                currentShippingStep >= 0 &&
+                                index <= currentShippingStep;
+                              const isCurrent =
+                                currentShippingStep === index &&
+                                index < SHIPPING_STEPS.length - 1;
+                              const stepClass = isComplete
+                                ? " is-complete"
+                                : isCurrent
+                                  ? " is-current"
+                                  : "";
+
+                              return (
+                                <li
+                                  className={`profile-shipping-step${stepClass}`}
+                                  aria-current={isCurrent ? "step" : undefined}
+                                  key={step.status}
+                                >
+                                  <span
+                                    className="profile-shipping-marker"
+                                    aria-hidden="true"
+                                  >
+                                    {isComplete ? "✓" : index + 1}
+                                  </span>
+                                  <span className="profile-shipping-label">
+                                    {step.label}
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                          {currentShippingStep === -1 && (
+                            <p className="profile-shipping-unknown">
+                              Current status: {status}
+                            </p>
+                          )}
+                        </>
+                      )}
+                    </section>
 
                     <div className="profile-order-body">
                       <div className="profile-order-items">
