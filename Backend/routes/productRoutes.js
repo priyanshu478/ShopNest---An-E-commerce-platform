@@ -2,8 +2,9 @@ const express = require("express");
 const { protect } = require("../middleware/authMiddleware");
 const { admin } = require("../middleware/adminMiddleware");
 
+const os = require("os");
 const multer = require("multer");
-const upload = multer({ dest: "uploads/" }); // Temporary storage for uploaded files
+const upload = multer({ dest: os.tmpdir() });
 
 const router = express.Router();
 const {
