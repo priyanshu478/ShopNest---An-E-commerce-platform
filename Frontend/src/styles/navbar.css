@@ -106,6 +106,33 @@
   gap: 0.75rem;
 }
 
+.navbar-theme-toggle {
+  width: 2.55rem;
+  height: 2.55rem;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e7e5e4;
+  border-radius: 50%;
+  color: #57534e;
+  background: #fff;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.navbar-theme-toggle:hover {
+  border-color: #fed7aa;
+  color: #9a3412;
+  background: #fff7ed;
+}
+
+.navbar-theme-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
 .navbar-cart-link {
   position: relative;
   min-width: 3rem;
@@ -525,6 +552,11 @@
     border-radius: 0.7rem;
   }
 
+  .navbar-theme-toggle {
+    width: 2.45rem;
+    height: 2.45rem;
+  }
+
   .navbar-mobile-menu {
     top: calc(100% + 0.4rem);
   }
@@ -541,6 +573,7 @@
   .navbar-nav-link::after,
   .navbar-cart-link,
   .navbar-profile-link,
+  .navbar-theme-toggle,
   .navbar-logout-button,
   .navbar-register-link,
   .navbar-menu-toggle span {

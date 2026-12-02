@@ -215,7 +215,10 @@ const AdminProducts = () => {
                       </td>
                       <td>
                         <div className="admin-table-actions">
-                          <Link to={`/admin/products/${product._id}/edit`}>
+                          <Link
+                            className="action-edit"
+                            to={`/admin/products/${product._id}/edit`}
+                          >
                             Edit
                           </Link>
                           <button

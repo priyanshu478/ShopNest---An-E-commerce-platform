@@ -554,37 +554,56 @@
 
 .admin-table-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .admin-table-actions a,
 .admin-table-actions button {
-  min-height: 2rem;
+  min-width: 4.5rem;
+  min-height: 2.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.35rem 0.55rem;
+  padding: 0.45rem 0.7rem;
   border: 1px solid #e7e5e4;
-  border-radius: 0.45rem;
+  border-radius: 0.6rem;
   color: #57534e;
   background: #fff;
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
 }
 
-.admin-table-actions a:hover,
-.admin-table-actions button:hover:not(:disabled) {
-  border-color: #fdba74;
+.admin-table-actions a.action-edit {
+  border-color: #fed7aa;
   color: #9a3412;
   background: #fff7ed;
 }
 
+.admin-table-actions a.action-edit:hover {
+  border-color: #c2410c;
+  color: #7c2d12;
+  background: #ffedd5;
+}
+
 .admin-table-actions button.action-delete {
+  border-color: #fecaca;
   color: #b91c1c;
+  background: #fff7f7;
+}
+
+.admin-table-actions button.action-delete:hover:not(:disabled) {
+  border-color: #dc2626;
+  color: #991b1b;
+  background: #fee2e2;
 }
 
 .admin-table-actions button:disabled {

@@ -32,7 +32,7 @@ const getCatalogProducts = async (req, res) => {
     1,
     Number.MAX_SAFE_INTEGER,
   );
-  const pageSize = parsePositiveInteger(req.query.limit, 6, 100);
+  const pageSize = parsePositiveInteger(req.query.limit, 8, 100);
   const sortBy = req.query.sortBy === undefined ? "featured" : req.query.sortBy;
 
   if (pageNumber === null || pageSize === null) {

@@ -5,7 +5,7 @@ import { useToast } from "../context/toastContext";
 import "../styles/shop.css";
 
 const API_URL = "http://localhost:5000/api/products/catalog";
-const PRODUCTS_PER_PAGE = 6;
+const PRODUCTS_PER_PAGE = 8;
 
 const Shop = () => {
   const toast = useToast();

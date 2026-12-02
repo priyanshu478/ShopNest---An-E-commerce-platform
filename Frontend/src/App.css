@@ -336,6 +336,12 @@ body {
   margin-inline: auto;
 }
 
+.about-hero,
+.about-story,
+.about-values {
+  padding-inline: 1.5rem;
+}
+
 .about-hero {
   min-height: 490px;
   display: grid;
@@ -653,6 +659,12 @@ body {
   .about-values,
   .about-bottom {
     width: min(100% - 2rem, var(--content-width));
+  }
+
+  .about-hero,
+  .about-story,
+  .about-values {
+    padding-inline: 1rem;
   }
 
   .about-hero {

@@ -5,6 +5,16 @@
     <link rel="icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ShopNest - Your One-Stop Online Shopping Destination</title>
+    <script>
+      const savedTheme = window.localStorage.getItem("shopnest-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme =
+        savedTheme === "dark" || savedTheme === "light"
+          ? savedTheme
+          : prefersDark
+            ? "dark"
+            : "light";
+    </script>
   </head>
   <body>
     <div id="root"></div>
