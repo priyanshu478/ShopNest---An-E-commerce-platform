@@ -246,10 +246,56 @@ const verifyPayment = async (req, res) => {
     let confirmationEmailSent = true;
     try {
       const address = claims.address;
+      const emailProducts = await Product.find({
+        _id: { $in: order.items.map((item) => item.productId) },
+      })
+        .select("_id name")
+        .lean();
+      const productNames = new Map(
+        emailProducts.map((product) => [String(product._id), product.name]),
+      );
+      const itemLines = order.items.map((item) => {
+        const quantity = Number(item.qty);
+        const unitPrice = Number(item.price);
+        const lineTotal = quantity * unitPrice;
+        const name =
+          productNames.get(String(item.productId)) || "Product unavailable";
+
+        return `- ${name}\n  Quantity: ${quantity} | Unit price: INR ${unitPrice.toFixed(2)} | Line total: INR ${lineTotal.toFixed(2)}`;
+      });
+      const orderDate = new Intl.DateTimeFormat("en-IN", {
+        dateStyle: "medium",
+        timeZone: "Asia/Kolkata",
+      }).format(order.createdAt);
+      const emailBody = [
+        `Dear ${req.user.name || address.fullName},`,
+        "",
+        "Thank you for your purchase. Your payment has been received and your order is confirmed.",
+        "",
+        "ORDER SUMMARY",
+        `Order number: ${order._id}`,
+        `Order date: ${orderDate}`,
+        `Status: ${order.status}`,
+        `Payment reference: ${order.paymentId}`,
+        "",
+        "ITEMS",
+        ...itemLines,
+        "",
+        `TOTAL PAID: INR ${order.totalAmount.toFixed(2)}`,
+        "",
+        "DELIVERY ADDRESS",
+        address.fullName,
+        address.street,
+        `${address.city}, ${address.postalCode}`,
+        address.country,
+        "",
+        "We’ll send another update when your order is on its way.",
+      ].join("\n");
+
       await sendEmail(
         req.user.email,
         "ShopNest order confirmation",
-        `Dear ${req.user.name || address.fullName},\n\nYour order ${order._id} has been confirmed.\nTotal: INR ${order.totalAmount.toFixed(2)}\nDelivery address: ${address.fullName}, ${address.street}, ${address.city}, ${address.postalCode}, ${address.country}.\n\nThank you for shopping with ShopNest!`,
+        emailBody,
       );
     } catch (error) {
       confirmationEmailSent = false;
