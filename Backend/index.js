@@ -11,8 +11,13 @@ const connectDB = require("./config/db");
 const { syncProductRatings } = require("./utils/syncProductRatings");
 
 app.use(cors({
-  origin: ["http://localhost:5173", "http://127.0.0.1:5000", process.env.FRONTEND_URL],
-  credentials: true,  
+  origin: [
+    "http://localhost:5173",
+    "http://127.0.0.1:5000",
+    "https://shopnest-ecommerce-platform-flame.vercel.app",
+    process.env.FRONTEND_URL,
+  ].filter(Boolean),
+  credentials: true,
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
