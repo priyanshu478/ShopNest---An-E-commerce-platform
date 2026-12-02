@@ -8,15 +8,22 @@ const OTP_LIFETIME_MS = 10 * 60 * 1000;
 const OTP_RESEND_COOLDOWN_MS = 60 * 1000;
 const OTP_MAX_ATTEMPTS = 5;
 
+const getJwtSecret = () => {
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is not configured");
+  }
+  return process.env.JWT_SECRET;
+};
+
 const generateToken = (userId) => {
-  return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
+  return jwt.sign({ id: userId }, getJwtSecret(), {
     expiresIn: "7d",
   });
 };
 
 const hashOtp = (otp) =>
   crypto
-    .createHmac("sha256", process.env.JWT_SECRET)
+    .createHmac("sha256", getJwtSecret())
     .update(otp)
     .digest("hex");
 
@@ -254,6 +261,7 @@ const loginUser = async (req, res) => {
       token: generateToken(user._id),
     });
   } catch (error) {
+    console.error("Login failed:", error);
     return res.status(500).json({ message: "Server error" });
   }
 };
