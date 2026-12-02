@@ -624,22 +624,56 @@
 }
 
 .admin-order-details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.55rem;
   color: #9a3412;
+  background: #fff7ed;
   font-size: 0.78rem;
   font-weight: 700;
+  list-style: none;
   cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.admin-order-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-order-details summary::after {
+  content: "+";
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.admin-order-details[open] summary::after {
+  content: "-";
+}
+
+.admin-order-details summary:hover {
+  color: #7c2d12;
+  background: #ffedd5;
+}
+
+.admin-order-details summary:focus-visible {
+  outline: 3px solid #fdba74;
+  outline-offset: 2px;
 }
 
 .admin-order-detail-content {
-  position: absolute;
-  z-index: 2;
   width: min(300px, 70vw);
-  margin-top: 0.5rem;
-  padding: 0.8rem;
+  max-width: 100%;
+  max-height: min(50vh, 18rem);
+  box-sizing: border-box;
+  overflow: auto;
+  margin-top: 0.65rem;
+  padding: 0.9rem;
   border: 1px solid #f1e7de;
-  border-radius: 0.6rem;
+  border-radius: 0.75rem;
   background: #fff;
-  box-shadow: 0 12px 28px rgb(41 37 36 / 12%);
+  box-shadow: 0 10px 24px rgb(41 37 36 / 10%);
   font-size: 0.75rem;
 }
 

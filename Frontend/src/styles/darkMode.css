@@ -108,8 +108,7 @@ html[data-theme="dark"] :is(
   .disclaimer-card,
   .return-policy-highlight,
   .return-policy-step,
-  .return-policy-refund,
-  .return-policy-content
+  .return-policy-refund
 ) {
   color: var(--theme-text);
   border-color: var(--theme-border);
@@ -127,6 +126,18 @@ html[data-theme="dark"] :is(
   background:
     radial-gradient(ellipse at 86% 0, rgb(71 85 105 / 35%), transparent 30rem),
     linear-gradient(135deg, #1e293b, #111827);
+}
+
+html[data-theme="dark"] .return-policy-page {
+  --return-ink: var(--theme-text);
+  --return-muted: var(--theme-muted);
+  --return-brand: var(--theme-accent);
+  background: var(--theme-page);
+}
+
+html[data-theme="dark"] main .return-policy-highlight-icon {
+  color: #fed7aa;
+  background: #3b2b24;
 }
 
 html[data-theme="dark"] :is(.shop-stats, .about-bottom, .footer, .admin-sidebar) {
@@ -438,6 +449,29 @@ html[data-theme="dark"] :is(input:not([type="checkbox"]), textarea, select) {
   background-color: #111827;
 }
 
+html[data-theme="dark"] .shop-search {
+  border-color: #475569;
+  color: var(--theme-accent);
+  background: var(--theme-surface-raised);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+}
+
+html[data-theme="dark"] .shop-search:focus-within {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 4px rgb(253 186 116 / 14%), 0 10px 24px rgb(0 0 0 / 22%);
+}
+
+html[data-theme="dark"] .shop-search input {
+  border: 0;
+  color: var(--theme-heading);
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .shop-search input::placeholder {
+  color: var(--theme-muted);
+}
+
 html[data-theme="dark"] :is(input, textarea)::placeholder {
   color: #94a3b8;
 }
@@ -649,6 +683,32 @@ html[data-theme="dark"] .admin-user-badge span {
 html[data-theme="dark"] .admin-role-badge.is-admin {
   color: #fed7aa;
   background: #3b2b24;
+}
+
+html[data-theme="dark"] .admin-table .admin-role-badge:not(.is-admin) {
+  color: var(--theme-text);
+  background: var(--theme-surface-raised);
+}
+
+html[data-theme="dark"] .admin-order-details summary {
+  color: #fed7aa;
+  background: #3b2b24;
+}
+
+html[data-theme="dark"] .admin-order-details summary:hover {
+  color: #fff7ed;
+  background: #54301f;
+}
+
+html[data-theme="dark"] .admin-order-detail-content {
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+  background: var(--theme-surface-raised);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 24%);
+}
+
+html[data-theme="dark"] .admin-order-detail-content p {
+  color: var(--theme-muted);
 }
 
 html[data-theme="dark"] .admin-table-actions a.action-edit {
