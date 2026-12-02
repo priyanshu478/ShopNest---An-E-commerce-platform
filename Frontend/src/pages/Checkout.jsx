@@ -1,13 +1,13 @@
 import { useContext, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { API_URL } from "../api/api";
 import { AuthContext } from "../context/AuthContext";
 import { useToast } from "../context/toastContext";
 import { clearCart } from "../redux/cartSlice";
 import { formatCurrency } from "../utils/formatCurrency";
 import "../styles/checkout.css";
 
-const API_URL = "http://localhost:5000/api";
 let razorpayScriptPromise;
 
 const loadRazorpay = () => {

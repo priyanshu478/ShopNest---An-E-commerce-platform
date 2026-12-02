@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { API_URL } from "../api/api";
 import BackButton from "../components/BackButton";
 import { useToast } from "../context/toastContext";
 
@@ -81,7 +82,7 @@ const Register = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/register", {
+      const response = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -154,7 +155,7 @@ const Register = () => {
 
     setIsVerifying(true);
     try {
-      const response = await fetch("http://localhost:5000/api/auth/verify-email", {
+      const response = await fetch(`${API_URL}/auth/verify-email`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -194,7 +195,7 @@ const Register = () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/resend-verification",
+        `${API_URL}/auth/resend-verification`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

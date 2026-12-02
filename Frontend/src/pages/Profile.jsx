@@ -1,11 +1,10 @@
 import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { API_URL } from "../api/api";
 import { AuthContext } from "../context/AuthContext";
 import { useToast } from "../context/toastContext";
 import { formatCurrency } from "../utils/formatCurrency";
 import "../styles/profile.css";
-
-const API_URL = "http://localhost:5000/api";
 
 const formatOrderDate = (value) => {
   const timestamp = Date.parse(value);

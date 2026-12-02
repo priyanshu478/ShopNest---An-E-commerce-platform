@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+import { API_URL } from "../api/api";
 
 export const adminRequest = async (path, token, options = {}) => {
   const headers = new Headers(options.headers || {});

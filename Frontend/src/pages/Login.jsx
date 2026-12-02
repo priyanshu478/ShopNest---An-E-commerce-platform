@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { API_URL } from "../api/api";
 import BackButton from "../components/BackButton";
 import { AuthContext } from "../context/AuthContext";
 import { useToast } from "../context/toastContext";
@@ -41,7 +42,7 @@ const Login = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

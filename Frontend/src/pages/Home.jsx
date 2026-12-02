@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../api/api";
 import ProductCard from "../components/ProductCard";
 import { useToast } from "../context/toastContext";
 import { formatCurrency } from "../utils/formatCurrency";
 import "../styles/home.css";
-
-const API_URL = "http://localhost:5000/api/products";
 
 const comparePopularity = (first, second) => {
   const firstReviews = Math.max(0, Number(first.numReviews) || 0);
@@ -32,7 +31,9 @@ const Home = () => {
 
     const fetchProducts = async () => {
       try {
-        const response = await fetch(API_URL, { signal: controller.signal });
+        const response = await fetch(`${API_URL}/products`, {
+          signal: controller.signal,
+        });
         if (!response.ok) {
           throw new Error("Products could not be loaded. Please try again.");
         }

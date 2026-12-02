@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { API_URL } from "../api/api";
 import ProductCard from "../components/ProductCard";
 import { useToast } from "../context/toastContext";
 import "../styles/shop.css";
 
-const API_URL = "http://localhost:5000/api/products/catalog";
 const PRODUCTS_PER_PAGE = 8;
 
 const Shop = () => {
@@ -55,9 +55,12 @@ const Shop = () => {
           params.set("category", selectedCategory);
         }
 
-        const response = await fetch(`${API_URL}?${params.toString()}`, {
-          signal: controller.signal,
-        });
+        const response = await fetch(
+          `${API_URL}/products/catalog?${params.toString()}`,
+          {
+            signal: controller.signal,
+          },
+        );
         const data = await response.json();
         if (!response.ok) {
           throw new Error(

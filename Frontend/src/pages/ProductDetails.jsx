@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useParams } from "react-router-dom";
+import { API_URL } from "../api/api";
 import BackButton from "../components/BackButton";
 import { AuthContext } from "../context/AuthContext";
 import { useToast } from "../context/toastContext";
@@ -43,7 +44,7 @@ const ProductDetails = () => {
     const loadProduct = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/products/${encodeURIComponent(id)}`,
+          `${API_URL}/products/${encodeURIComponent(id)}`,
           { signal: controller.signal },
         );
 
@@ -121,7 +122,7 @@ const ProductDetails = () => {
 
       try {
         const reviewsResponse = await fetch(
-          `http://localhost:5000/api/products/${encodeURIComponent(
+          `${API_URL}/products/${encodeURIComponent(
             normalizedProductId,
           )}/reviews`,
           { signal: controller.signal },
@@ -139,7 +140,7 @@ const ProductDetails = () => {
         let eligibilityData = null;
         if (user?.token) {
           const eligibilityResponse = await fetch(
-            `http://localhost:5000/api/products/${encodeURIComponent(
+            `${API_URL}/products/${encodeURIComponent(
               normalizedProductId,
             )}/reviews/mine`,
             {
@@ -269,7 +270,7 @@ const ProductDetails = () => {
     setIsReviewSubmitting(true);
     try {
       const response = await fetch(
-        `http://localhost:5000/api/products/${encodeURIComponent(
+        `${API_URL}/products/${encodeURIComponent(
           normalizedProductId,
         )}/reviews`,
         {

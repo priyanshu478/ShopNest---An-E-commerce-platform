@@ -28,7 +28,7 @@ app.use("/api/analytics", require("./routes/analyticsRoutes"));
 if(process.env.NODE_ENV === 'production'){
   const frontendDistPath = path.resolve(
     __dirname,
-    "../Frontend/ShopNest/dist",
+    "../Frontend/dist",
   );
   app.use(express.static(frontendDistPath));
   
