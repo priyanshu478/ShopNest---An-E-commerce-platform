@@ -25,29 +25,34 @@ const ProductCard = ({ product }) => {
           <p className="product-category">{product.category}</p>
         )}
         <h3 className="product-name">{product.name}</h3>
-        <div className="product-card-rating">
-          <span
-            aria-label={
-              reviewCount
-                ? `${rating.toFixed(1)} out of 5 from ${reviewCount} ${
-                    reviewCount === 1 ? "review" : "reviews"
-                  }`
-                : "No reviews yet"
-            }
-            className="product-card-stars"
-            role="img"
-            style={{ "--rating-fill": `${(rating / 5) * 100}%` }}
-          >
-            <span aria-hidden="true">★★★★★</span>
-          </span>
-          <span className="product-rating-number">
-            {reviewCount ? rating.toFixed(1) : "Unrated"}
-          </span>
-          <span className="product-review-count">
-            {reviewCount
-              ? `(${reviewCount} ${reviewCount === 1 ? "review" : "reviews"})`
-              : "No reviews"}
-          </span>
+        <div
+          className={`product-card-rating ${
+            reviewCount ? "is-rated" : "is-unrated"
+          }`}
+        >
+          {reviewCount ? (
+            <>
+              <span
+                aria-label={`${rating.toFixed(1)} out of 5 from ${reviewCount} ${
+                  reviewCount === 1 ? "review" : "reviews"
+                }`}
+                className="product-card-stars"
+                role="img"
+                style={{ "--rating-fill": `${(rating / 5) * 100}%` }}
+              >
+                <span aria-hidden="true">★★★★★</span>
+              </span>
+              <span className="product-rating-number">{rating.toFixed(1)}</span>
+              <span className="product-review-count">
+                ({reviewCount} {reviewCount === 1 ? "review" : "reviews"})
+              </span>
+            </>
+          ) : (
+            <span className="product-rating-empty">
+              <span aria-hidden="true">☆</span>
+              No ratings yet
+            </span>
+          )}
         </div>
         <p className="product-price">{formatCurrency(product.price)}</p>
         <Link to={`/product/${productId}`}>View Details</Link>

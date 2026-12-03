@@ -478,7 +478,11 @@ const ProductDetails = () => {
               <p className="product-review-eyebrow">From verified shoppers</p>
               <h2 id="product-reviews-title">Customer reviews</h2>
             </div>
-            <div className="product-review-overview">
+            <div
+              className={`product-review-overview ${
+                productReviewCount ? "is-rated" : "is-unrated"
+              }`}
+            >
               <span
                 aria-label={
                   productReviewCount
@@ -494,9 +498,12 @@ const ProductDetails = () => {
               <strong>
                 {productReviewCount ? productRating.toFixed(1) : "—"}
               </strong>
-              <span>
-                {productReviewCount}{" "}
-                {productReviewCount === 1 ? "review" : "reviews"}
+              <span className="product-review-overview-label">
+                {productReviewCount
+                  ? `${productReviewCount} ${
+                      productReviewCount === 1 ? "review" : "reviews"
+                    }`
+                  : "No ratings yet"}
               </span>
             </div>
           </div>
@@ -543,7 +550,11 @@ const ProductDetails = () => {
                     </h3>
                     <p>Your review helps other shoppers make a confident choice.</p>
                   </div>
-                  <fieldset className="product-review-rating-field">
+                  <fieldset
+                    className={`product-review-rating-field ${
+                      reviewRating ? "is-rated" : "is-unrated"
+                    }`}
+                  >
                     <legend>Your rating</legend>
                     <div
                       aria-label="Choose a star rating"
@@ -567,6 +578,15 @@ const ProductDetails = () => {
                         </button>
                       ))}
                     </div>
+                    <p
+                      aria-live="polite"
+                      className="product-review-rating-caption"
+                      role="status"
+                    >
+                      {reviewRating
+                        ? `${reviewRating} out of 5 stars`
+                        : "Choose a star rating"}
+                    </p>
                   </fieldset>
                   <label
                     className="product-review-comment-label"

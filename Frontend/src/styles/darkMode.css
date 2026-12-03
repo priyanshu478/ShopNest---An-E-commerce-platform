@@ -659,6 +659,45 @@ html[data-theme="dark"] .product-review-verified {
   color: #bbf7d0;
 }
 
+html[data-theme="dark"] .product-review-overview {
+  border-color: var(--theme-border);
+  color: var(--theme-muted);
+  background: var(--theme-surface-raised);
+}
+
+html[data-theme="dark"] .product-review-overview.is-unrated {
+  background: var(--theme-surface);
+}
+
+html[data-theme="dark"] .product-review-overview.is-unrated .product-details-rating-stars {
+  color: #475569;
+}
+
+html[data-theme="dark"] main .product-review-overview-label {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .product-review-star {
+  border-color: #475569;
+  color: #94a3b8;
+  background: #273449;
+}
+
+html[data-theme="dark"] .product-review-star:hover,
+html[data-theme="dark"] .product-review-star.is-selected {
+  border-color: #9a5b27;
+  color: #fbbf24;
+  background: #3b2b24;
+}
+
+html[data-theme="dark"] main .product-review-rating-caption {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] main .product-review-rating-field.is-rated .product-review-rating-caption {
+  color: #fdba74;
+}
+
 html[data-theme="dark"] .checkout-success-mark {
   color: #bbf7d0;
   background: #14532d;
@@ -1048,6 +1087,16 @@ html[data-theme="dark"] main .product-card .product-rating-number {
 
 html[data-theme="dark"] main .product-card .product-review-count {
   color: var(--theme-muted);
+}
+
+html[data-theme="dark"] main .product-card .product-rating-empty {
+  border-color: var(--theme-border);
+  color: var(--theme-muted);
+  background: var(--theme-surface-raised);
+}
+
+html[data-theme="dark"] main .product-card .product-rating-empty > span {
+  color: #94a3b8;
 }
 
 html[data-theme="dark"] main .product-card .product-stock-badge {

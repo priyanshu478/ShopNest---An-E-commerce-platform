@@ -94,6 +94,33 @@
   font-size: 0.73rem;
 }
 
+.product-card-rating.is-unrated {
+  min-height: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.product-rating-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #e7e5e4;
+  border-radius: 999px;
+  color: #78716c;
+  background: #fafaf9;
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.product-rating-empty > span {
+  color: #a8a29e;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
 .product-card-stars {
   position: relative;
   display: inline-block;
