@@ -1,15 +1,13 @@
 .checkout-page {
   flex: 1;
   min-height: 65vh;
-  padding: 3rem 1.5rem 4rem;
-  color: #292524;
-  background:
-    radial-gradient(ellipse at 85% 4%, rgb(255 237 213 / 58%), transparent 30rem),
-    #fffaf5;
+  padding: 2.75rem 1.5rem 4rem;
+  color: #1f2937;
+  background: #f8fafc;
 }
 
 .checkout-container {
-  width: min(100%, 1120px);
+  width: min(100%, 1160px);
   margin-inline: auto;
 }
 
@@ -84,10 +82,10 @@
 .checkout-panel,
 .checkout-order-panel,
 .checkout-state {
-  border: 1px solid #f1e7de;
-  border-radius: 1.1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.95rem;
   background: #fff;
-  box-shadow: 0 14px 40px rgb(124 45 18 / 5%);
+  box-shadow: 0 6px 20px rgb(15 23 42 / 4%);
 }
 
 .checkout-panel {
@@ -289,7 +287,7 @@
 
 .checkout-order-panel {
   position: sticky;
-  top: 1.25rem;
+  top: 6rem;
   padding: 1.5rem;
 }
 

@@ -44,10 +44,10 @@ const AdminLayout = () => {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <Link className="admin-brand" to="/admin">
-          <span aria-hidden="true">S</span>
+          <img alt="ShopNest" src="/ShopNest.jpeg" />
           <span>
-            <strong>ShopNest</strong>
-            <small>Admin workspace</small>
+            <strong>Admin workspace</strong>
+            <small>Store management</small>
           </span>
         </Link>
         <p className="admin-nav-label">Workspace</p>

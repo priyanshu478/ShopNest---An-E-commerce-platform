@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { AuthContext } from "../context/AuthContext";
 import { useToast } from "../context/toastContext";
@@ -29,6 +29,7 @@ const Navbar = () => {
   );
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false);
+  const [navSearch, setNavSearch] = useState("");
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "light",
   );
@@ -51,6 +52,12 @@ const Navbar = () => {
     toast.success("You’ve been signed out.");
     navigate("/");
   };
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const query = navSearch.trim();
+    closeMenu();
+    navigate(query ? `/shop?search=${encodeURIComponent(query)}` : "/shop");
+  };
 
   return (
     <>
@@ -66,10 +73,52 @@ const Navbar = () => {
           <img alt="" src="/ShopNest.jpeg" />
         </NavLink>
 
+        <form className="navbar-search" onSubmit={submitSearch} role="search">
+          <label className="sr-only" htmlFor="navbar-product-search">
+            Search products
+          </label>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+            <circle
+              cx="10.8"
+              cy="10.8"
+              r="6.8"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            />
+            <path
+              d="m16 16 4.2 4.2"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeWidth="1.8"
+            />
+          </svg>
+          <input
+            id="navbar-product-search"
+            onChange={(event) => setNavSearch(event.target.value)}
+            placeholder="Search for products, brands and more"
+            type="search"
+            value={navSearch}
+          />
+          <button aria-label="Search" type="submit">
+            <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+              <path
+                d="M5 12h14m-6-6 6 6-6 6"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.8"
+              />
+            </svg>
+          </button>
+        </form>
+
         <div className="navbar-main-links">
           <NavLink className="navbar-nav-link" end to="/shop">
             Shop
           </NavLink>
+          <Link className="navbar-nav-link" to="/shop#shop-products">
+            Categories
+          </Link>
           <NavLink className="navbar-nav-link" end to="/about">
             Our story
           </NavLink>
@@ -140,6 +189,11 @@ const Navbar = () => {
               <circle cx="18" cy="20" r="1.35" fill="currentColor" />
             </svg>
             <span className="navbar-cart-label">Cart</span>
+            {cartCount > 0 && (
+              <span aria-hidden="true" className="navbar-cart-count">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            )}
           </NavLink>
 
           <div className="navbar-desktop-account">
@@ -151,41 +205,97 @@ const Navbar = () => {
                     onClick={closeMenu}
                     to="/admin"
                   >
-                    <span aria-hidden="true">✦</span> Admin
+                    <svg aria-hidden="true" fill="none" viewBox="0 0 20 20">
+                      <rect
+                        x="2.5"
+                        y="2.5"
+                        width="6"
+                        height="6"
+                        rx="1.5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                      />
+                      <rect
+                        x="11.5"
+                        y="2.5"
+                        width="6"
+                        height="6"
+                        rx="1.5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                      />
+                      <rect
+                        x="2.5"
+                        y="11.5"
+                        width="6"
+                        height="6"
+                        rx="1.5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                      />
+                      <rect
+                        x="11.5"
+                        y="11.5"
+                        width="6"
+                        height="6"
+                        rx="1.5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                      />
+                    </svg>
+                    Admin
                   </NavLink>
                 )}
-                <NavLink
-                  aria-label={`Profile for ${user.name || "your account"}`}
-                  className="navbar-profile-link"
-                  end
-                  onClick={closeMenu}
-                  to="/profile"
+                <div
+                  className={`navbar-user-controls${
+                    user.role === "admin" ? " is-separated" : ""
+                  }`}
                 >
-                  <span className="navbar-avatar" aria-hidden="true">
-                    {getInitials(user.name)}
-                  </span>
-                  <span className="navbar-profile-copy">
-                    <small>Welcome back</small>
-                    <strong>{user.name?.split(/\s+/)[0] || "Account"}</strong>
-                  </span>
-                </NavLink>
-                <button
-                  aria-label="Sign out"
-                  className="navbar-logout-button"
-                  onClick={handleLogout}
-                  title="Sign out"
-                  type="button"
-                >
-                  <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-                    <path
-                      d="M10 5H5v14h5M14 8l4 4-4 4m4-4H9"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="1.7"
-                    />
-                  </svg>
-                </button>
+                  <details className="navbar-account-dropdown">
+                    <summary
+                      aria-label={`Account menu for ${user.name || "your account"}`}
+                      className="navbar-profile-link"
+                    >
+                      <span className="navbar-avatar" aria-hidden="true">
+                        {getInitials(user.name)}
+                      </span>
+                      <span className="navbar-profile-copy">
+                        <small>Welcome back</small>
+                        <strong>{user.name?.split(/\s+/)[0] || "Account"}</strong>
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        className="navbar-account-chevron"
+                        fill="none"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          d="m5 7.5 5 5 5-5"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="1.7"
+                        />
+                      </svg>
+                    </summary>
+                    <div className="navbar-account-menu">
+                      <NavLink
+                        className="navbar-account-menu-link"
+                        onClick={closeMenu}
+                        to="/profile"
+                      >
+                        My profile <span aria-hidden="true">→</span>
+                      </NavLink>
+                      <button
+                        className="navbar-account-signout"
+                        onClick={handleLogout}
+                        type="button"
+                      >
+                        Sign out
+                      </button>
+                    </div>
+                  </details>
+                </div>
               </>
             ) : (
               <>
@@ -241,6 +351,13 @@ const Navbar = () => {
             >
               Our story <span aria-hidden="true">→</span>
             </NavLink>
+            <Link
+              className="navbar-mobile-link"
+              onClick={closeMenu}
+              to="/shop#shop-products"
+            >
+              Browse categories <span aria-hidden="true">→</span>
+            </Link>
             {user ? (
               <>
                 <NavLink

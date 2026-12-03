@@ -30,6 +30,13 @@ const Shop = () => {
   const [reloadCount, setReloadCount] = useState(0);
 
   useEffect(() => {
+    const query = searchParams.get("search") || "";
+    setSearch(query);
+    setDebouncedSearch(query);
+    setCurrentPage(1);
+  }, [searchParams]);
+
+  useEffect(() => {
     const timeoutId = setTimeout(() => setDebouncedSearch(search), 300);
     return () => clearTimeout(timeoutId);
   }, [search]);

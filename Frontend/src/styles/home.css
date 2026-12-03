@@ -7,40 +7,20 @@
 .home-hero {
   position: relative;
   overflow: hidden;
-  padding: 3rem 1.5rem 4rem;
-  background:
-    radial-gradient(ellipse at 82% 18%, rgb(255 255 255 / 82%), transparent 29rem),
-    linear-gradient(116deg, #fff4e5 0%, #ffedd5 48%, #fbd7ae 100%);
+  padding: 2.75rem 1.5rem 3.5rem;
+  background: #fff7ed;
 }
 
 .home-hero::before,
 .home-hero::after {
-  position: absolute;
-  border: 1px solid rgb(154 52 18 / 9%);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-
-.home-hero::before {
-  width: 42rem;
-  height: 42rem;
-  top: -30rem;
-  right: -9rem;
-}
-
-.home-hero::after {
-  width: 32rem;
-  height: 32rem;
-  top: -24rem;
-  right: -4rem;
+  display: none;
 }
 
 .home-hero-inner {
   position: relative;
   z-index: 1;
   width: min(100%, 1240px);
-  min-height: 440px;
+  min-height: 410px;
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(290px, 0.88fr);
   align-items: center;
@@ -76,7 +56,7 @@
 .home-hero h1 {
   margin: 0;
   color: #292524;
-  font-size: clamp(2.8rem, 6vw, 5.25rem);
+  font-size: clamp(2.65rem, 5vw, 4.25rem);
   font-weight: 800;
   letter-spacing: -0.075em;
   line-height: 1.02;
@@ -196,11 +176,7 @@
 }
 
 .home-spotlight-glow {
-  position: absolute;
-  inset: 9% -8% -4%;
-  border-radius: 50%;
-  background: rgb(194 65 12 / 10%);
-  filter: blur(28px);
+  display: none;
 }
 
 .home-spotlight-card {
@@ -212,14 +188,14 @@
   border-radius: 1.5rem;
   color: inherit;
   background: rgb(255 255 255 / 88%);
-  box-shadow: 0 25px 65px rgb(124 45 18 / 15%);
+  box-shadow: 0 16px 38px rgb(15 23 42 / 9%);
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .home-spotlight-card:hover {
   transform: translateY(-4px) rotate(0.3deg);
-  box-shadow: 0 30px 70px rgb(124 45 18 / 19%);
+  box-shadow: 0 20px 44px rgb(15 23 42 / 12%);
 }
 
 .home-spotlight-image {
@@ -230,7 +206,7 @@
   place-items: center;
   border-radius: 1.05rem;
   color: #c2410c;
-  background: linear-gradient(145deg, #fff7ed, #ffedd5);
+  background: #fff7ed;
 }
 
 .home-spotlight-image img {
@@ -666,9 +642,7 @@
   padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
   border-radius: 1.5rem;
   color: #fff7ed;
-  background:
-    radial-gradient(ellipse at 90% 15%, rgb(251 146 60 / 20%), transparent 24rem),
-    linear-gradient(115deg, #292524, #431d12);
+  background: #1e293b;
 }
 
 .home-rating-decoration {

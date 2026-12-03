@@ -418,7 +418,9 @@ const ProductDetails = () => {
                     })`
                   : "Be the first to review"}
               </span>
-              <a href="#product-reviews">Read reviews</a>
+              {productReviewCount > 0 && (
+                <a href="#product-reviews">Read reviews</a>
+              )}
             </div>
             <p className="product-details-description">{product.description}</p>
 
