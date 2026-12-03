@@ -506,6 +506,23 @@ html[data-theme="dark"] :is(input:not([type="checkbox"]), textarea, select) {
   background-color: #111827;
 }
 
+html[data-theme="dark"] .home-search input {
+  border: 0;
+  border-color: transparent;
+  color: var(--theme-text);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .home-search input::placeholder {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+
+html[data-theme="dark"] .home-search svg {
+  color: var(--theme-muted);
+}
+
 html[data-theme="dark"] .shop-search {
   border-color: #475569;
   color: var(--theme-accent);

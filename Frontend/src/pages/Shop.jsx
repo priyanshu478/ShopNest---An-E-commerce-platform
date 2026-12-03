@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { API_URL } from "../api/api";
 import ProductCard from "../components/ProductCard";
@@ -28,6 +28,7 @@ const Shop = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [reloadCount, setReloadCount] = useState(0);
+  const autoSelectedCategory = useRef("");
 
   useEffect(() => {
     const query = searchParams.get("search") || "";
@@ -138,6 +139,27 @@ const Shop = () => {
     selectedCategory !== "All" ||
     minimumRating !== "0" ||
     inStockOnly;
+  const matchingSearchCategory = categories.find(
+    (category) =>
+      category.toLowerCase() === debouncedSearch.trim().toLowerCase(),
+  );
+
+  useEffect(() => {
+    if (matchingSearchCategory) {
+      autoSelectedCategory.current = matchingSearchCategory;
+      setSelectedCategory(matchingSearchCategory);
+      setCurrentPage(1);
+      return;
+    }
+
+    if (autoSelectedCategory.current) {
+      const previousAutoSelection = autoSelectedCategory.current;
+      autoSelectedCategory.current = "";
+      setSelectedCategory((currentCategory) =>
+        currentCategory === previousAutoSelection ? "All" : currentCategory,
+      );
+    }
+  }, [matchingSearchCategory]);
 
   const clearFilters = () => {
     setCurrentPage(1);
@@ -294,6 +316,7 @@ const Shop = () => {
                   key={item}
                   onClick={() => {
                     setCurrentPage(1);
+                    autoSelectedCategory.current = "";
                     setSelectedCategory(item);
                   }}
                   type="button"

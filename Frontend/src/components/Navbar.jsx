@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { AuthContext } from "../context/AuthContext";
 import { useToast } from "../context/toastContext";
@@ -116,9 +116,6 @@ const Navbar = () => {
           <NavLink className="navbar-nav-link" end to="/shop">
             Shop
           </NavLink>
-          <Link className="navbar-nav-link" to="/shop#shop-products">
-            Categories
-          </Link>
           <NavLink className="navbar-nav-link" end to="/about">
             Our story
           </NavLink>
@@ -351,13 +348,6 @@ const Navbar = () => {
             >
               Our story <span aria-hidden="true">→</span>
             </NavLink>
-            <Link
-              className="navbar-mobile-link"
-              onClick={closeMenu}
-              to="/shop#shop-products"
-            >
-              Browse categories <span aria-hidden="true">→</span>
-            </Link>
             {user ? (
               <>
                 <NavLink
