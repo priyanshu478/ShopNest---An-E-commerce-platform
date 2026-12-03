@@ -505,6 +505,30 @@ html[data-theme="dark"] .cart-item-image {
   object-fit: contain;
 }
 
+html[data-theme="dark"] .cart-item-quantity-control {
+  border-color: var(--theme-border);
+  background: #111827;
+}
+
+html[data-theme="dark"] .cart-quantity-button {
+  color: #fed7aa;
+  background: transparent;
+}
+
+html[data-theme="dark"] .cart-quantity-button:hover:not(:disabled) {
+  color: #fff7ed;
+  background: #3b2b24;
+}
+
+html[data-theme="dark"] .cart-quantity-button:disabled {
+  color: #64748b;
+}
+
+html[data-theme="dark"] .cart-quantity-value,
+html[data-theme="dark"] .cart-item-total strong {
+  color: var(--theme-heading);
+}
+
 html[data-theme="dark"] .cart-empty-icon {
   color: #fb923c;
   background: #3b2b24;

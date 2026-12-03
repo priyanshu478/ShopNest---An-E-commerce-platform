@@ -40,6 +40,42 @@ const cartSlice = createSlice({
             );
             localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
         },
+        incrementCartQuantity: (state, action) => {
+            const item = state.cartItems.find(
+                (cartItem) =>
+                    String(cartItem.id ?? cartItem._id) === String(action.payload)
+            );
+            if (!item) {
+                return;
+            }
+
+            const quantity = Number(item.cartQuantity) || 0;
+            const stock = Number(item.stock);
+            if (Number.isFinite(stock) && quantity >= stock) {
+                return;
+            }
+
+            item.cartQuantity = quantity + 1;
+            localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
+        },
+        decrementCartQuantity: (state, action) => {
+            const itemIndex = state.cartItems.findIndex(
+                (cartItem) =>
+                    String(cartItem.id ?? cartItem._id) === String(action.payload)
+            );
+            if (itemIndex === -1) {
+                return;
+            }
+
+            const item = state.cartItems[itemIndex];
+            const quantity = Number(item.cartQuantity) || 0;
+            if (quantity <= 1) {
+                state.cartItems.splice(itemIndex, 1);
+            } else {
+                item.cartQuantity = quantity - 1;
+            }
+            localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
+        },
         clearCart: (state) => {
             state.cartItems = [];
             localStorage.removeItem("cartItems");
@@ -47,5 +83,11 @@ const cartSlice = createSlice({
     },
 });
 
-export const {addToCart, removeFromCart, clearCart} = cartSlice.actions;
+export const {
+    addToCart,
+    removeFromCart,
+    incrementCartQuantity,
+    decrementCartQuantity,
+    clearCart,
+} = cartSlice.actions;
 export default cartSlice.reducer;

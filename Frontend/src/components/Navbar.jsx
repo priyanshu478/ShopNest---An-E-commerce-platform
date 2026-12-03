@@ -140,11 +140,6 @@ const Navbar = () => {
               <circle cx="18" cy="20" r="1.35" fill="currentColor" />
             </svg>
             <span className="navbar-cart-label">Cart</span>
-            {cartCount > 0 && (
-              <span className="navbar-cart-count" aria-hidden="true">
-                {cartCount > 99 ? "99+" : cartCount}
-              </span>
-            )}
           </NavLink>
 
           <div className="navbar-desktop-account">

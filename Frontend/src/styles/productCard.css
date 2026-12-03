@@ -54,10 +54,11 @@
 }
 
 .product-info {
+  min-width: 0;
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   padding: 1rem 1.125rem 1.125rem;
 }
 
@@ -72,8 +73,8 @@
 
 .product-name {
   display: -webkit-box;
-  min-height: 2.8em;
-  margin: 0 0 0.65rem;
+  min-height: 1.4em;
+  margin: 0 0 0.4rem;
   overflow: hidden;
   color: #292524;
   font-size: 1rem;
@@ -85,7 +86,7 @@
 }
 
 .product-card-rating {
-  min-height: 1.2rem;
+  min-height: 1.5rem;
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -95,9 +96,8 @@
 }
 
 .product-card-rating.is-unrated {
-  min-height: 1.5rem;
   width: 100%;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .product-rating-empty {
@@ -158,6 +158,7 @@
 }
 
 .product-price {
+  min-height: 1.5em;
   margin: 0 0 1rem;
   color: #c2410c;
   font-size: 1.2rem;
@@ -167,6 +168,8 @@
 
 .product-info a {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   margin-top: auto;
   padding: 0.7rem 1rem;
   border: 1px solid #c2410c;

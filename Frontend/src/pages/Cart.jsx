@@ -1,7 +1,11 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import BackButton from "../components/BackButton";
-import { clearCart, removeFromCart } from "../redux/cartSlice";
+import {
+  clearCart,
+  decrementCartQuantity,
+  incrementCartQuantity,
+} from "../redux/cartSlice";
 import { useToast } from "../context/toastContext";
 import { formatCurrency } from "../utils/formatCurrency";
 import "../styles/cart.css";
@@ -16,9 +20,13 @@ const Cart = () => {
     0,
   );
 
-  const handleRemove = (item) => {
-    dispatch(removeFromCart(item.id ?? item._id));
-    toast.info(`${item.name} removed from your cart.`);
+  const handleDecrement = (item) => {
+    const itemId = item.id ?? item._id;
+    const quantity = Number(item.cartQuantity) || 0;
+    dispatch(decrementCartQuantity(itemId));
+    if (quantity <= 1) {
+      toast.info(`${item.name} removed from your cart.`);
+    }
   };
 
   const handleClearCart = () => {
@@ -72,6 +80,9 @@ const Cart = () => {
                 const itemId = item.id ?? item._id;
                 const quantity = Number(item.cartQuantity) || 0;
                 const price = Number(item.price) || 0;
+                const stock = Number(item.stock);
+                const canIncrease =
+                  !Number.isFinite(stock) || quantity < stock;
 
                 return (
                   <article className="cart-item" key={itemId}>
@@ -88,17 +99,33 @@ const Cart = () => {
                       </p>
                     </div>
                     <div className="cart-item-total">
-                      <span>Qty {quantity}</span>
+                      <div
+                        aria-label={`Quantity controls for ${item.name}`}
+                        className="cart-item-quantity-control"
+                      >
+                        <button
+                          aria-label={`Remove one ${item.name}`}
+                          className="cart-quantity-button"
+                          onClick={() => handleDecrement(item)}
+                          type="button"
+                        >
+                          −
+                        </button>
+                        <span aria-live="polite" className="cart-quantity-value">
+                          {quantity}
+                        </span>
+                        <button
+                          aria-label={`Add one ${item.name}`}
+                          className="cart-quantity-button"
+                          disabled={!canIncrease}
+                          onClick={() => dispatch(incrementCartQuantity(itemId))}
+                          type="button"
+                        >
+                          +
+                        </button>
+                      </div>
                       <strong>{formatCurrency(price * quantity)}</strong>
                     </div>
-                    <button
-                      aria-label={`Remove ${item.name} from cart`}
-                      className="cart-remove-button"
-                      onClick={() => handleRemove(item)}
-                      type="button"
-                    >
-                      Remove
-                    </button>
                   </article>
                 );
               })}
