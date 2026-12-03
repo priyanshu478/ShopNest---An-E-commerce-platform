@@ -10,6 +10,8 @@ const router = express.Router();
 const {
   getCatalogProducts,
   getProducts,
+  getAdminProducts,
+  getAdminProductById,
   getProductById,
   createProduct,
   updateProduct,
@@ -26,6 +28,8 @@ router.route("/").get(getProducts).post(protect, admin, upload.single("imageUrl"
 
 //get filtered, sorted and paginated catalog products
 router.get("/catalog", getCatalogProducts);
+router.get("/admin", protect, admin, getAdminProducts);
+router.get("/admin/:id", protect, admin, getAdminProductById);
 
 router.get("/:id/reviews", getProductReviews);
 router.get("/:id/reviews/mine", protect, getMyProductReview);

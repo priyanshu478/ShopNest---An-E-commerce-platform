@@ -137,6 +137,39 @@ const getProducts = async (req, res) => {
   }
 };
 
+const getAdminProducts = async (req, res) => {
+  try {
+    const products = await Product.find()
+      .select("+createdBy")
+      .sort({ createdAt: -1 })
+      .lean();
+    return res.json(products);
+  } catch (error) {
+    console.error("Could not load admin products:", error);
+    return res.status(500).json({ message: "Could not load products." });
+  }
+};
+
+const getAdminProductById = async (req, res) => {
+  try {
+    const product = await Product.findOne({
+      _id: req.params.id,
+      createdBy: req.user._id,
+    })
+      .select("+createdBy")
+      .lean();
+    if (!product) {
+      return res.status(404).json({
+        message: "Product not found or not managed by your account.",
+      });
+    }
+    return res.json(product);
+  } catch (error) {
+    console.error("Could not load admin product:", error);
+    return res.status(500).json({ message: "Could not load the product." });
+  }
+};
+
 const getProductById = async (req, res) => {
     try {
         const product = await Product.findById(req.params.id);
@@ -191,6 +224,7 @@ const createProduct = async (req, res) => {
       category: normalizedCategory,
       imageUrl,
       stock: numericStock,
+      createdBy: req.user._id,
     });
 
     return res.status(201).json(product);
@@ -202,9 +236,14 @@ const createProduct = async (req, res) => {
 
 const updateProduct = async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id);
+    const product = await Product.findOne({
+      _id: req.params.id,
+      createdBy: req.user._id,
+    });
     if (!product) {
-      return res.status(404).json({ message: "Product not found" });
+      return res.status(404).json({
+        message: "Product not found or not managed by your account.",
+      });
     }
 
     const { name, description, price, category, stock } = req.body;
@@ -268,9 +307,14 @@ const updateProduct = async (req, res) => {
 
 const deleteProduct = async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id);
+    const product = await Product.findOne({
+      _id: req.params.id,
+      createdBy: req.user._id,
+    });
     if (!product) {
-      return res.status(404).json({ message: "Product not found" });
+      return res.status(404).json({
+        message: "Product not found or not managed by your account.",
+      });
     }
     await product.deleteOne();
     res.json({ message: "Product removed" });
@@ -282,6 +326,8 @@ const deleteProduct = async (req, res) => {
 module.exports = {
   getCatalogProducts,
   getProducts,
+  getAdminProducts,
+  getAdminProductById,
   getProductById,
   createProduct,
   updateProduct,

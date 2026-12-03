@@ -26,6 +26,12 @@ const productSchema = new mongoose.Schema(
             type: Number,
             required: true,
         },
+        createdBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            select: false,
+            immutable: true,
+        },
         rating: {
             type: Number,
             default: 0,

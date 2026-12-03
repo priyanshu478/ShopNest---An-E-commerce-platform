@@ -25,7 +25,7 @@ const AdminProducts = () => {
       setError("");
 
       try {
-        const data = await adminRequest("/products", user.token, {
+        const data = await adminRequest("/products/admin", user.token, {
           signal: controller.signal,
         });
         if (!Array.isArray(data)) {
@@ -110,7 +110,9 @@ const AdminProducts = () => {
         <div>
           <p className="admin-eyebrow">Catalog management</p>
           <h2>Products</h2>
-          <p>Search your catalog, update listings, or add a new product.</p>
+          <p>
+            Manage products you added. Other admins’ listings are read-only.
+          </p>
         </div>
         <Link className="admin-button" to="/admin/products/new">
           <span aria-hidden="true">＋</span> Add product
@@ -191,6 +193,8 @@ const AdminProducts = () => {
                   const stock = Number(product.stock) || 0;
                   const stockClass =
                     stock === 0 ? "is-out" : stock <= 5 ? "is-low" : "";
+                  const isOwner =
+                    String(product.createdBy ?? "") === String(user._id);
                   return (
                     <tr key={product._id}>
                       <td>
@@ -214,24 +218,32 @@ const AdminProducts = () => {
                         </span>
                       </td>
                       <td>
-                        <div className="admin-table-actions">
-                          <Link
-                            className="action-edit"
-                            to={`/admin/products/${product._id}/edit`}
-                          >
-                            Edit
-                          </Link>
-                          <button
-                            className="action-delete"
-                            disabled={isDeleting === String(product._id)}
-                            onClick={() => setProductToDelete(product)}
-                            type="button"
-                          >
-                            {isDeleting === String(product._id)
-                              ? "Deleting…"
-                              : "Delete"}
-                          </button>
-                        </div>
+                        {isOwner ? (
+                          <div className="admin-table-actions">
+                            <Link
+                              className="action-edit"
+                              to={`/admin/products/${product._id}/edit`}
+                            >
+                              Edit
+                            </Link>
+                            <button
+                              className="action-delete"
+                              disabled={isDeleting === String(product._id)}
+                              onClick={() => setProductToDelete(product)}
+                              type="button"
+                            >
+                              {isDeleting === String(product._id)
+                                ? "Deleting…"
+                                : "Delete"}
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="admin-field-hint">
+                            {product.createdBy
+                              ? "Read-only · another admin"
+                              : "Read-only · unassigned"}
+                          </span>
+                        )}
                       </td>
                     </tr>
                   );

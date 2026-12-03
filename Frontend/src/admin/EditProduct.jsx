@@ -23,7 +23,7 @@ const EditProduct = () => {
 
       try {
         const data = await adminRequest(
-          `/products/${encodeURIComponent(id)}`,
+          `/products/admin/${encodeURIComponent(id)}`,
           user.token,
           { signal: controller.signal },
         );
